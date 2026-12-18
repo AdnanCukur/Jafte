@@ -1,0 +1,36 @@
+[package]
+name = "jafte"
+version = "0.1.0"
+edition = "2021"
+description = "Just a fucking text editor. Minimal, fast, no bloat, zero config."
+license = "MIT"
+
+[dependencies]
+block2 = "0.6"
+eframe = { version = "0.37.0", default-features = false, features = ["accesskit", "clipboard", "default_fonts", "glow"] }
+egui = "0.37.0"
+memchr = "2.8.3"
+memmap2 = "0.9.12"
+muda = "0.21.2"
+objc2 = "0.6"
+objc2-app-kit = { version = "0.3", default-features = false, features = ["std", "NSApplication", "NSResponder"] }
+objc2-foundation = { version = "0.3", default-features = false, features = ["std", "NSNotification", "NSURL", "NSArray", "NSString", "NSOperation", "NSObject", "block2"] }
+parking_lot = "0.13.0"
+rayon = "1.12.0"
+rfd = "0.17.2"
+unicode-width = "0.2.3"
+winit = { version = "0.30.13", default-features = false }
+
+[dev-dependencies]
+libc = "0.2.191"
+egui_kittest = { version = "0.37.0", features = ["eframe", "wgpu", "snapshot"] }
+tempfile = "3.27.0"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+debug = "line-tables-only"
+
+# Tests do heavy byte scanning (naive checks after every edit); optimize them.
+[profile.test]
+opt-level = 2

@@ -1,0 +1,8 @@
+/target
+/dist
+/docs
+/examples
+/assets/icon-1024.png
+.DS_Store
+.claude/
+*.app
